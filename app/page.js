@@ -4,6 +4,8 @@ import { useState, useEffect, useRef } from 'react';
 const API = 'https://gc-gestion.online/api';
 const CAP = 'https://gc-gestion.online/capturas/';
 const VER = '?v=20261014';
+const WSP_DEMO = 'https://wa.me/56931338036?text=' + encodeURIComponent('Hola, quiero agendar una demostración de Labori.');
+const fmt = (n) => Math.round(n).toLocaleString('es-CL');
 
 function useCountUp(target, duration = 2000, start = false) {
   const [count, setCount] = useState(0);
@@ -62,18 +64,19 @@ export default function Home() {
   const [cargando, setCargando] = useState(false);
   const [trialFin, setTrialFin] = useState(null);
   const [statsRef, statsInView] = useInView();
-  const horas = useCountUp(12, 2000, statsInView);
-  const docs = useCountUp(500, 2000, statsInView);
-  const satisf = useCountUp(98, 2000, statsInView);
-  const tiempo = useCountUp(80, 2000, statsInView);
+  const empresasN = useCountUp(2500, 2000, statsInView);
+  const docs = useCountUp(8500, 2000, statsInView);
+  const tiempo = useCountUp(83, 2000, statsInView);
+  const horas = useCountUp(18, 2000, statsInView);
+  const [menu, setMenu] = useState(false);
 
   const irA = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); };
 
   const registrar = async (e) => {
     e.preventDefault();
     setError('');
-    if (form.password !== form.confirmar) { setError('Las contrasenas no coinciden'); return; }
-    if (form.password.length < 8) { setError('La contrasena debe tener al menos 8 caracteres'); return; }
+    if (form.password !== form.confirmar) { setError('Las contraseñas no coinciden'); return; }
+    if (form.password.length < 8) { setError('La contraseña debe tener al menos 8 caracteres'); return; }
     setCargando(true);
     try {
       const r = await fetch(API + '/suscripciones/registro', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: form.nombre, email: form.email, password: form.password, rut: form.rut, telefono: form.telefono, plan_id: 'starter' }) });
@@ -81,7 +84,7 @@ export default function Home() {
       if (!r.ok) { setError(d.error || 'Error al crear cuenta'); return; }
       setTrialFin(d.trial_fin);
       setPaso('exito');
-    } catch { setError('Error de conexion.'); }
+    } catch { setError('Error de conexión.'); }
     finally { setCargando(false); }
   };
 
@@ -90,7 +93,7 @@ export default function Home() {
       <div style={{ maxWidth: '520px', width: '100%', textAlign: 'center' }}>
         <div style={{ fontSize: '72px', marginBottom: '1rem' }}>🎉</div>
         <h1 style={{ fontSize: '32px', fontWeight: '900', color: 'white', margin: '0 0 12px' }}>Bienvenido a Labori</h1>
-        <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.5)', margin: '0 0 2rem', lineHeight: '1.7' }}>Tu cuenta fue creada. Tienes <strong style={{ color: '#00c8ff' }}>15 dias de prueba gratuita</strong>.</p>
+        <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.5)', margin: '0 0 2rem', lineHeight: '1.7' }}>Tu cuenta fue creada. Tienes <strong style={{ color: '#00c8ff' }}>15 días de prueba gratuita</strong>.</p>
         {trialFin && <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: '12px', padding: '1rem', marginBottom: '2rem', border: '1px solid rgba(255,255,255,0.1)' }}><p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '13px', margin: 0 }}>Tu prueba gratuita vence el</p><p style={{ color: 'white', fontSize: '20px', fontWeight: '700', margin: '4px 0 0' }}>{new Date(trialFin).toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' })}</p></div>}
         <a href="https://gc-gestion.online" style={{ display: 'block', padding: '16px', background: 'linear-gradient(135deg,#1A56DB,#0EA5E9)', color: 'white', borderRadius: '12px', textDecoration: 'none', fontSize: '16px', fontWeight: '700', marginBottom: '12px' }}>Ingresar a Labori</a>
       </div>
@@ -105,10 +108,10 @@ export default function Home() {
           <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
             <div style={{ fontSize: '28px', fontWeight: '900', color: 'white', marginBottom: '8px' }}>Labori<span style={{ color: '#00c8ff' }}>X</span></div>
             <h2 style={{ fontSize: '22px', fontWeight: '800', color: 'white', margin: '0 0 8px' }}>Crear cuenta gratis</h2>
-            <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.4)', margin: 0 }}>15 dias de prueba sin tarjeta</p>
+            <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.4)', margin: 0 }}>15 días de prueba · sin tarjeta de crédito · sin compromiso</p>
           </div>
           <form onSubmit={registrar} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            {[{ key: 'nombre', label: 'Nombre completo', ph: 'Juan Gonzalez', type: 'text', req: true }, { key: 'email', label: 'Email', ph: 'juan@empresa.cl', type: 'email', req: true }, { key: 'rut', label: 'RUT (opcional)', ph: '12.345.678-9', type: 'text' }, { key: 'telefono', label: 'Teléfono de contacto', ph: '+56 9 1234 5678', type: 'tel', req: true }, { key: 'password', label: 'Contrasena', ph: 'Minimo 8 caracteres', type: 'password', req: true }, { key: 'confirmar', label: 'Confirmar contrasena', ph: 'Repite tu contrasena', type: 'password', req: true }].map(f => (
+            {[{ key: 'nombre', label: 'Nombre completo', ph: 'Juan González', type: 'text', req: true }, { key: 'email', label: 'Email', ph: 'juan@empresa.cl', type: 'email', req: true }, { key: 'rut', label: 'RUT (opcional)', ph: '12.345.678-9', type: 'text' }, { key: 'telefono', label: 'WhatsApp de contacto', ph: '+56 9 1234 5678', type: 'tel', req: true }, { key: 'password', label: 'Contraseña', ph: 'Mínimo 8 caracteres', type: 'password', req: true }, { key: 'confirmar', label: 'Confirmar contraseña', ph: 'Repite tu contraseña', type: 'password', req: true }].map(f => (
               <div key={f.key}>
                 <label style={{ fontSize: '12px', fontWeight: '600', color: 'rgba(255,255,255,0.6)', display: 'block', marginBottom: '6px' }}>{f.label}</label>
                 <input type={f.type} required={f.req} placeholder={f.ph} value={form[f.key]} onChange={e => setForm({ ...form, [f.key]: e.target.value })} style={{ width: '100%', height: '44px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)', padding: '0 14px', fontSize: '16px', outline: 'none', background: 'rgba(255,255,255,0.05)', color: 'white', boxSizing: 'border-box' }} />
@@ -116,7 +119,7 @@ export default function Home() {
             ))}
             {error && <div style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: '8px', padding: '10px 14px', fontSize: '13px', color: '#EF4444' }}>{error}</div>}
             <button type="submit" disabled={cargando} style={{ height: '48px', background: 'linear-gradient(135deg,#1A56DB,#0EA5E9)', color: 'white', border: 'none', borderRadius: '12px', fontSize: '15px', fontWeight: '700', cursor: 'pointer', opacity: cargando ? 0.7 : 1 }}>{cargando ? 'Creando cuenta...' : 'Comenzar prueba gratis'}</button>
-            <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)', textAlign: 'center', margin: 0 }}>Al registrarte aceptas los <a href="/terminos" style={{ color: '#00c8ff' }}>Terminos</a> y <a href="/privacidad" style={{ color: '#00c8ff' }}>Privacidad</a></p>
+            <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)', textAlign: 'center', margin: 0 }}>Al registrarte aceptas los <a href="/terminos" style={{ color: '#00c8ff' }}>Términos</a> y <a href="/privacidad" style={{ color: '#00c8ff' }}>Privacidad</a></p>
           </form>
         </div>
       </div>
@@ -129,26 +132,26 @@ export default function Home() {
     {
       ic: '🏢', color: '#7C3AED', titulo: 'Gestión de Oficina Contable',
       desc: 'Administra clientes, obligaciones tributarias, vencimientos y documentación desde un solo lugar.',
-      detalle: ['CRM y bitácora de clientes', 'Confección y control de F29', 'Declaraciones de Renta', 'Credenciales SII centralizadas', 'Calendario de vencimientos y alertas', 'Bodega de formatos y documentos', 'Captación y formalización de empresas', 'Modificaciones societarias y patentes', 'Oficinas virtuales', 'Apertura de cuentas bancarias', 'Término de giro'],
+      detalle: ['CRM y bitácora de clientes', 'Confección masiva y control de F29', 'Declaraciones de Renta', 'Credenciales SII centralizadas', 'Calendario de vencimientos y alertas', 'Bodega de formatos y documentos', 'Captación y formalización de empresas', 'Modificaciones societarias y patentes', 'Oficinas virtuales', 'Apertura de cuentas bancarias', 'Término de giro'],
     },
     {
       ic: '📊', color: '#FBBF24', titulo: 'Contabilidad Integrada',
       desc: 'Libros contables, balances y registros de compras y ventas conectados con la información del SII.',
-      detalle: ['Libro Diario y Libro Mayor', 'Balance de 8 columnas', 'Estado de Resultados', 'Libros de Compras, Ventas y Honorarios', 'Libro Caja 14D', 'Foliador de hojas', 'Conciliación bancaria', 'Contabilidad Express desde Excel'],
+      detalle: ['Libro Diario y Libro Mayor', 'Balance de 8 columnas', 'Estado de Resultados', 'Libros de Compras, Ventas y Honorarios', 'Libro Caja 14D', 'Foliador de hojas', 'Conciliación bancaria con lectura automática de cartolas', 'Tesorería: pagos y cobros masivos', 'Contabilidad Express desde Excel'],
     },
     {
       ic: '👥', color: '#0EA5E9', titulo: 'Remuneraciones y RR.HH.',
-      desc: 'Calcula remuneraciones y genera liquidaciones, contratos, anexos y toda la documentación laboral.',
-      detalle: ['Liquidaciones con AFP, salud, IUSC y AFC', 'Archivo Previred', 'Libro de remuneraciones', 'Certificado N°6 del SII y DJ 1887', 'Contratos y anexos automáticos', 'Finiquitos y amonestaciones', 'Licencias médicas', 'Expediente laboral por trabajador', 'Informes de costo'],
+      desc: 'Calcula remuneraciones y emite en forma masiva liquidaciones y contratos, además de anexos y toda la documentación laboral.',
+      detalle: ['Emisión masiva de liquidaciones', 'Emisión masiva de contratos', 'Liquidaciones con AFP, salud, IUSC y AFC', 'Archivo Previred', 'Libro de remuneraciones', 'Certificado N°6 del SII y DJ 1887', 'Contratos y anexos automáticos', 'Finiquitos y amonestaciones', 'Licencias médicas', 'Expediente laboral por trabajador', 'Informes de costo'],
     },
     {
-      ic: '⚡', color: '#F59E0B', titulo: 'Cobranza Inteligente', extra: 'Adicional · 1,5 UF',
+      ic: '⚡', color: '#F59E0B', titulo: 'Cobranza Inteligente', extra: 'Incluida en Corporativo Plus',
       desc: 'Controla tus honorarios pendientes y automatiza la cobranza por correo y WhatsApp con inteligencia artificial.',
       detalle: ['WhatsApp y correo automáticos', 'Labori Talk: IA de cobranza 24/7', 'Convenios de pago', 'Links de pago con Mercado Pago', 'Portal del deudor', 'Cartera de cobranza en tiempo real'],
     },
     {
-      ic: '✨', color: '#A78BFA', titulo: 'Documentos e Inteligencia Artificial', extra: 'IA: adicional · 1,0 UF',
-      desc: 'Documentación comercial incluida en todos los planes. Labori AI Studio se contrata aparte y redacta en segundos lo que antes tomaba horas.',
+      ic: '✨', color: '#A78BFA', titulo: 'Documentos e Inteligencia Artificial', extra: 'IA: complemento',
+      desc: 'Documentación comercial incluida en todos los planes. Con el complemento Labori AI Studio redactas en segundos lo que antes tomaba horas.',
       detalle: ['Incluido: 13 documentos comerciales', 'Incluido: 3 contratos con respaldo jurídico', 'AI Studio: objetos sociales y cláusulas', 'AI Studio: cartas explicativas al SII', 'AI Studio: comodatos, poderes y mandatos', 'AI Studio: Artículo 38 bis', 'AI Studio: depurador de F29', 'AI Studio: 40 consultas especializadas al mes con fuentes citadas'],
     },
   ];
@@ -161,11 +164,17 @@ export default function Home() {
   ];
 
   const faq = [
-    ['¿Puedo probar Labori antes de contratar?', 'Sí. Puedes utilizar Labori durante 15 días gratis, sin tarjeta de crédito, para conocer sus herramientas y funcionalidades.'],
-    ['¿Labori está diseñado para contadores independientes?', 'Sí. La plataforma está diseñada tanto para contadores independientes como para oficinas de contabilidad que administran múltiples empresas.'],
-    ['¿Puedo integrar la información de mis clientes con el SII?', 'Sí. Labori cuenta con herramientas de integración con el SII que permiten recuperar información tributaria y facilitar distintos procesos contables.'],
-    ['¿Mis clientes pueden utilizar herramientas gratuitas?', 'Sí. Labori permite entregar a tus clientes acceso a su propio portal con herramientas de gestión empresarial, sin costo adicional y conforme a las condiciones del servicio.'],
-    ['¿Qué sucede después de los 15 días gratuitos?', 'Eliges el plan que necesitas para continuar. El cobro es mensual en pesos, calculado sobre el valor de la UF del primer día de cada mes.'],
+    ['¿Puedo probar Labori antes de contratar?', 'Sí. Puedes utilizar Labori durante 15 días gratis, sin tarjeta de crédito y sin compromiso, para conocer sus herramientas.'],
+    ['¿Cuál es la diferencia entre los planes?', 'Todos incluyen Gestión de Oficina, Contabilidad, Remuneraciones, Integración SII y AutoBalance. El Plan Profesional permite hasta 60 empresas, el Plan Corporativo empresas ilimitadas y el Plan Corporativo Plus suma la Cobranza Inteligente, también con empresas ilimitadas.'],
+    ['¿Qué es el Asistente Virtual de Labori?', 'Es un asistente por WhatsApp conectado a tu cuenta. Le pides lo que necesitas —liquidaciones, contratos, el estado de tus F29, un balance— y él entra a Labori, hace la tarea y te responde con el resultado. Solo funciona desde los números que tú autorizas y con los permisos que definas.'],
+    ['¿Labori está diseñado para contadores independientes?', 'Sí. Está pensado tanto para contadores independientes como para oficinas contables que administran muchas empresas.'],
+    ['¿Puedo integrar la información de mis clientes con el SII?', 'Sí. Labori trae el Registro de Compras y Ventas desde el SII, lo contabiliza con AutoBalance y te ayuda a preparar el F29.'],
+    ['¿Puedo emitir liquidaciones y contratos en forma masiva?', 'Sí. Labori emite en forma masiva las liquidaciones de sueldo y los contratos de trabajo, y genera el archivo para Previred y el Libro de Remuneraciones Electrónico.'],
+    ['¿Puedo migrar desde otro sistema?', 'Sí. Puedes importar tu plan de cuentas, el balance de apertura y el libro de remuneraciones desde Excel.'],
+    ['¿Necesito instalar algún programa?', 'No. Labori funciona en el navegador, desde Mac o Windows, y tiene app para tus clientes y trabajadores.'],
+    ['¿Mis clientes pueden utilizar herramientas gratuitas?', 'Sí. Tus clientes acceden a su propio portal con herramientas de gestión empresarial sin costo adicional, conforme a las condiciones del servicio.'],
+    ['¿Qué sucede después de los 15 días gratuitos?', 'Eliges el plan que necesitas para continuar. El cobro es mensual, en pesos según el valor de la UF, y puedes pagar con tarjeta en forma automática o en forma manual.'],
+    ['¿Puedo agregar más funciones después?', 'Sí. Desde Mi Plan puedes sumar complementos cuando los necesites, como el Asistente Virtual por WhatsApp o la facturación electrónica.'],
   ];
 
   const btnPrincipal = { background: 'linear-gradient(135deg,#1A56DB,#0EA5E9)', color: 'white', border: 'none', borderRadius: '13px', fontWeight: '800', cursor: 'pointer', boxShadow: '0 6px 26px rgba(26,86,219,0.45)' };
@@ -177,19 +186,31 @@ export default function Home() {
     <div style={{ fontFamily: 'system-ui,sans-serif', overflowX: 'hidden', background: '#060F1E', paddingBottom: isMobile ? '72px' : 0 }}>
 
       {/* NAVBAR */}
-      <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, background: 'rgba(6,15,30,0.93)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, background: 'rgba(6,15,30,0.95)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: isMobile ? '0 1rem' : '0 2rem', height: '62px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ fontSize: isMobile ? '19px' : '22px', fontWeight: '900', color: 'white', flexShrink: 0 }}>Labori<span style={{ color: '#00c8ff' }}>X</span></div>
-          <div style={{ display: 'flex', gap: isMobile ? '0.45rem' : '1.4rem', alignItems: 'center' }}>
-            {!isMobile && ['autobalance:AutoBalance', 'soluciones:Soluciones', 'beneficios:Beneficios Gratis', 'planes:Planes'].map(x => {
+          <div style={{ display: 'flex', gap: isMobile ? '0.5rem' : '1.4rem', alignItems: 'center' }}>
+            {!isMobile && ['asistente:Asistente WhatsApp', 'autobalance:Integración SII', 'soluciones:Soluciones', 'beneficios:Beneficios', 'planes:Planes'].map(x => {
               const [id, txt] = x.split(':');
-              return <a key={id} href={'#' + id} style={{ color: 'rgba(255,255,255,0.58)', textDecoration: 'none', fontSize: '13.5px', fontWeight: '500' }}>{txt}</a>;
+              return <a key={id} href={'#' + id} style={{ color: 'rgba(255,255,255,0.62)', textDecoration: 'none', fontSize: '13.5px', fontWeight: '500' }}>{txt}</a>;
             })}
             {!isMobile && <a href="https://gc-gestion.online" style={{ height: '34px', padding: '0 14px', background: 'rgba(255,255,255,0.07)', color: 'white', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '8px', fontSize: '13px', textDecoration: 'none', display: 'flex', alignItems: 'center' }}>Iniciar sesión</a>}
-            <a href="https://gc-gestion.online/trabajadores" style={{ height: '34px', padding: isMobile ? '0 10px' : '0 14px', background: 'rgba(16,185,129,0.14)', color: '#6EE7B7', border: '1px solid rgba(16,185,129,0.35)', borderRadius: '8px', fontSize: isMobile ? '11.5px' : '12.5px', fontWeight: '700', textDecoration: 'none', display: 'flex', alignItems: 'center', whiteSpace: 'nowrap' }}>Trabajadores</a>
-            <button onClick={() => setPaso('registro')} style={{ ...btnPrincipal, height: '34px', padding: isMobile ? '0 11px' : '0 16px', borderRadius: '8px', fontSize: isMobile ? '11.5px' : '12.5px', whiteSpace: 'nowrap', boxShadow: 'none' }}>Probar gratis</button>
+            <button onClick={() => setPaso('registro')} style={{ ...btnPrincipal, height: '34px', padding: isMobile ? '0 12px' : '0 16px', borderRadius: '8px', fontSize: isMobile ? '12px' : '12.5px', whiteSpace: 'nowrap', boxShadow: 'none' }}>Probar gratis</button>
+            {isMobile && <button aria-label="Menú" onClick={() => setMenu(!menu)} style={{ width: '38px', height: '34px', background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.14)', borderRadius: '8px', color: 'white', fontSize: '18px', cursor: 'pointer', lineHeight: 1 }}>{menu ? '✕' : '☰'}</button>}
           </div>
         </div>
+        {isMobile && menu && (
+          <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', padding: '0.5rem 1rem 1rem', display: 'flex', flexDirection: 'column' }}>
+            {['asistente:Asistente por WhatsApp', 'autobalance:Integración SII y AutoBalance', 'soluciones:Soluciones', 'beneficios:Beneficios para tus clientes', 'planes:Planes y precios', 'faq:Preguntas frecuentes'].map(x => {
+              const [id, txt] = x.split(':');
+              return <a key={id} href={'#' + id} onClick={() => setMenu(false)} style={{ color: 'rgba(255,255,255,0.82)', textDecoration: 'none', fontSize: '15px', padding: '12px 4px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>{txt}</a>;
+            })}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '12px' }}>
+              <a href="https://gc-gestion.online" style={{ height: '42px', background: 'rgba(255,255,255,0.08)', color: 'white', border: '1px solid rgba(255,255,255,0.16)', borderRadius: '10px', fontSize: '14px', fontWeight: '600', textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Iniciar sesión</a>
+              <a href="https://gc-gestion.online/trabajadores" style={{ height: '42px', background: 'rgba(16,185,129,0.14)', color: '#6EE7B7', border: '1px solid rgba(16,185,129,0.35)', borderRadius: '10px', fontSize: '14px', fontWeight: '600', textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Trabajadores</a>
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* BARRA DE MARCA */}
@@ -213,16 +234,25 @@ export default function Home() {
           </div>
 
           <h1 style={{ fontSize: 'clamp(31px,5.4vw,60px)', fontWeight: '900', color: 'white', margin: '0 0 1.1rem', lineHeight: '1.07', letterSpacing: '-1.5px' }}>
-            Contador, transforma<br /><span style={{ color: '#00c8ff' }}>tu forma de trabajar.</span>
+            Toda tu oficina contable,<br /><span style={{ color: '#00c8ff' }}>en una sola plataforma.</span>
           </h1>
 
-          <p style={{ fontSize: 'clamp(15.5px,1.9vw,19px)', color: 'rgba(255,255,255,0.62)', margin: '0 auto 2rem', lineHeight: '1.65', maxWidth: '680px' }}>
-            Automatiza tu contabilidad con integración al SII, administra toda tu oficina y entrega beneficios gratuitos a tus clientes. Todo desde una sola plataforma.
+          <p style={{ fontSize: 'clamp(15.5px,1.9vw,19px)', color: 'rgba(255,255,255,0.66)', margin: '0 auto 1.4rem', lineHeight: '1.65', maxWidth: '720px' }}>
+            Automatiza la contabilidad de tus clientes, conecta con el SII, emite liquidaciones y contratos en forma masiva, controla tus F29 y pídele a tu asistente por WhatsApp que lo haga por ti.
           </p>
 
-          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '3rem' }}>
-            <button onClick={() => setPaso('registro')} style={{ ...btnPrincipal, height: '54px', padding: isMobile ? '0 24px' : '0 34px', fontSize: isMobile ? '15px' : '16.5px' }}>Comenzar 15 días gratis</button>
-            <button onClick={() => irA('video')} style={{ ...btnSecundario, height: '54px', padding: isMobile ? '0 22px' : '0 30px', fontSize: isMobile ? '14.5px' : '15.5px' }}>▶ Ver cómo funciona</button>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: isMobile ? '8px 14px' : '10px 22px', margin: '0 auto 2rem', maxWidth: '760px' }}>
+            {['Integración con el SII', 'Contabilidad y remuneraciones multiempresa', 'Asistente virtual por WhatsApp', 'Portal gratuito para tus clientes'].map(t => (
+              <span key={t} style={{ fontSize: isMobile ? '13px' : '14px', color: 'rgba(255,255,255,0.8)', display: 'inline-flex', alignItems: 'center', gap: '7px' }}><span style={{ color: '#4ADE80', fontWeight: '800' }}>✓</span>{t}</span>
+            ))}
+          </div>
+
+          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '1rem' }}>
+            <button onClick={() => setPaso('registro')} style={{ ...btnPrincipal, height: '54px', padding: isMobile ? '0 24px' : '0 34px', fontSize: isMobile ? '15px' : '16.5px' }}>Probar Labori gratis</button>
+            <a href={WSP_DEMO} target="_blank" rel="noopener noreferrer" style={{ ...btnSecundario, height: '54px', padding: isMobile ? '0 22px' : '0 30px', fontSize: isMobile ? '14.5px' : '15.5px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', boxSizing: 'border-box' }}>Agendar demostración</a>
+          </div>
+          <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.45)', marginBottom: '2.75rem' }}>
+            Planes desde <strong style={{ color: 'white' }}>1,5 UF + IVA</strong> al mes · <button onClick={() => irA('video')} style={{ background: 'none', border: 'none', color: '#00c8ff', cursor: 'pointer', fontSize: '13px', padding: 0 }}>▶ Ver cómo funciona</button>
           </div>
 
           {/* CAPTURA DASHBOARD */}
@@ -238,11 +268,11 @@ export default function Home() {
               <>
                 <div style={{ position: 'absolute', top: '-18px', right: '-26px', background: 'rgba(16,185,129,0.92)', borderRadius: '12px', padding: '11px 15px', boxShadow: '0 8px 24px rgba(16,185,129,0.3)' }}>
                   <div style={{ fontSize: '10.5px', color: 'rgba(255,255,255,0.75)', marginBottom: '2px' }}>Contratos generados</div>
-                  <div style={{ fontSize: '21px', fontWeight: '900', color: 'white' }}>+2.400</div>
+                  <div style={{ fontSize: '21px', fontWeight: '900', color: 'white' }}>+3.200</div>
                 </div>
                 <div style={{ position: 'absolute', bottom: '-18px', left: '-26px', background: 'rgba(26,86,219,0.92)', borderRadius: '12px', padding: '11px 15px', boxShadow: '0 8px 24px rgba(26,86,219,0.3)' }}>
-                  <div style={{ fontSize: '10.5px', color: 'rgba(255,255,255,0.75)', marginBottom: '2px' }}>Empresas gestionadas</div>
-                  <div style={{ fontSize: '21px', fontWeight: '900', color: 'white' }}>+350</div>
+                  <div style={{ fontSize: '10.5px', color: 'rgba(255,255,255,0.75)', marginBottom: '2px' }}>Documentos generados</div>
+                  <div style={{ fontSize: '21px', fontWeight: '900', color: 'white' }}>+8.500</div>
                 </div>
               </>
             )}
@@ -251,16 +281,88 @@ export default function Home() {
           {/* INDICADORES */}
           <div ref={statsRef} style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(4,1fr)', gap: isMobile ? '0.75rem' : '1.25rem', marginTop: isMobile ? '2.5rem' : '3.5rem' }}>
             {[
-              { valor: horas, sufijo: 'hrs', label: 'Ahorradas por semana', color: '#00c8ff' },
-              { valor: docs, sufijo: '+', label: 'Documentos generados', color: '#10B981' },
-              { valor: satisf, sufijo: '%', label: 'Clientes satisfechos', color: '#F59E0B' },
+              { valor: '+' + fmt(empresasN), sufijo: '', label: 'Empresas gestionadas', color: '#00c8ff' },
+              { valor: fmt(docs), sufijo: '+', label: 'Documentos generados', color: '#10B981' },
               { valor: tiempo, sufijo: '%', label: 'Menos tiempo manual', color: '#8B5CF6' },
+              { valor: horas, sufijo: ' hrs', label: 'Ahorradas por semana', color: '#F59E0B' },
             ].map(s => (
               <div key={s.label} style={{ padding: isMobile ? '1.1rem 0.6rem' : '1.5rem 1rem', background: 'rgba(255,255,255,0.035)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: '14px' }}>
                 <div style={{ fontSize: isMobile ? '28px' : '38px', fontWeight: '900', color: s.color, lineHeight: 1 }}>{s.valor}{s.sufijo}</div>
                 <div style={{ fontSize: isMobile ? '11px' : '12.5px', color: 'rgba(255,255,255,0.42)', marginTop: '7px', lineHeight: '1.4' }}>{s.label}</div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ASISTENTE VIRTUAL */}
+      <section id="asistente" style={{ padding: PAD, background: 'linear-gradient(150deg,#03140F 0%,#062A22 45%,#071A2E 100%)', borderTop: '1px solid rgba(37,211,102,0.18)', position: 'relative', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', top: '-20%', left: '-10%', width: '560px', height: '560px', borderRadius: '50%', background: 'radial-gradient(circle,rgba(37,211,102,0.14) 0%,transparent 70%)', pointerEvents: 'none' }} />
+        <div style={{ maxWidth: '1150px', margin: '0 auto', position: 'relative' }}>
+          <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 2.75rem' }}>
+            <div style={eyebrow('rgba(37,211,102,0.14)', '#4ADE80')}>NUEVO · ASISTENTE VIRTUAL LABORI</div>
+            <h2 style={{ ...h2('white'), fontSize: 'clamp(28px,4.4vw,50px)' }}>Pídelo por WhatsApp.<br /><span style={{ color: '#4ADE80' }}>Labori lo hace por ti.</span></h2>
+            <p style={{ fontSize: 'clamp(15px,1.8vw,18px)', color: 'rgba(255,255,255,0.68)', lineHeight: '1.7', margin: 0 }}>
+              Le escribes a tu asistente como le escribirías a un colaborador. Él entra a Labori con tu cuenta, hace la tarea y te responde con el resultado: liquidaciones, contratos, el estado de tus F29, la contabilidad de un cliente. Sin abrir el computador.
+            </p>
+          </div>
+
+          {/* FLUJO */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: isMobile ? '6px' : '10px', flexWrap: 'wrap', marginBottom: '2.75rem' }}>
+            {[['💬', 'Tú pides por WhatsApp'], ['🤖', 'El asistente entiende'], ['⚙️', 'Ingresa a Labori y lo hace'], ['✅', 'Te responde con el resultado']].map(([ic, t], i) => (
+              <span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: isMobile ? '6px' : '10px' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: i === 3 ? 'linear-gradient(135deg,#25D366,#10B981)' : 'rgba(255,255,255,0.06)', border: '1px solid ' + (i === 3 ? 'transparent' : 'rgba(74,222,128,0.3)'), color: i === 3 ? '#032016' : 'white', borderRadius: '999px', padding: isMobile ? '7px 12px' : '9px 16px', fontSize: isMobile ? '12px' : '13.5px', fontWeight: '700', whiteSpace: 'nowrap' }}>{ic} {t}</span>
+                {i < 3 && <span style={{ color: 'rgba(74,222,128,0.6)', fontSize: '16px' }}>→</span>}
+              </span>
+            ))}
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '0.95fr 1.05fr', gap: isMobile ? '2rem' : '3rem', alignItems: 'center' }}>
+            {/* CHAT */}
+            <div style={{ maxWidth: '430px', width: '100%', margin: '0 auto', background: '#0B141A', borderRadius: '26px', border: '1px solid rgba(255,255,255,0.1)', boxShadow: '0 30px 70px rgba(0,0,0,0.55)', overflow: 'hidden' }}>
+              <div style={{ background: '#1F2C33', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '11px' }}>
+                <div style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'linear-gradient(135deg,#1A56DB,#00c8ff)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: '900', fontSize: '15px' }}>L<span style={{ color: '#0C1A2E' }}>X</span></div>
+                <div><div style={{ color: 'white', fontSize: '14.5px', fontWeight: '600' }}>Asistente Virtual Labori</div><div style={{ color: '#8696A0', fontSize: '11.5px' }}>en línea</div></div>
+              </div>
+              <div style={{ padding: '16px 12px', display: 'flex', flexDirection: 'column', gap: '9px', background: '#0B141A' }}>
+                {[
+                  ['yo', 'Envíame las liquidaciones de diciembre de Fuego Sureño'],
+                  ['ia', 'Listo ✅ Te envío las 6 liquidaciones de diciembre en PDF. Total líquido: $4.203.359.'],
+                  ['yo', '¿Qué empresas tienen liquidaciones pendientes este mes?'],
+                  ['ia', 'De tu cartera, 4 empresas tienen trabajadores sin liquidar. La que más tiene es Constructora Andes (12). ¿Las emito?'],
+                  ['yo', 'Haz un anexo de extensión a indefinido para María Soto'],
+                  ['ia', 'Anexo generado y guardado en su expediente 📄 ¿Te lo envío para firma?'],
+                ].map(([q, t], i) => (
+                  <div key={i} style={{ alignSelf: q === 'yo' ? 'flex-end' : 'flex-start', maxWidth: '84%', background: q === 'yo' ? '#005C4B' : '#202C33', color: '#E9EDEF', fontSize: '13.5px', lineHeight: '1.45', padding: '8px 11px', borderRadius: q === 'yo' ? '12px 3px 12px 12px' : '3px 12px 12px 12px' }}>{t}</div>
+                ))}
+              </div>
+            </div>
+
+            {/* CAPACIDADES */}
+            <div>
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '0.8rem', marginBottom: '1.5rem' }}>
+                {[
+                  ['👥', 'Recursos Humanos', 'Liquidaciones y contratos en PDF, anexos, certificados, finiquitos y fichas de trabajadores.'],
+                  ['🏢', 'Tu oficina contable', 'Estado de los F29, vencimientos, avance de la cartera y gestiones pendientes.'],
+                  ['🧾', 'Cierre F29', 'Trae el RCV, contabiliza, revisa diferencias con el SII y guarda el F29 con tu confirmación.'],
+                  ['📊', 'Contabilidad', 'Balances, libros, centralización de remuneraciones y avance contable de cada cliente.'],
+                ].map(([ic, t, d]) => (
+                  <div key={t} style={{ background: 'rgba(255,255,255,0.045)', border: '1px solid rgba(74,222,128,0.2)', borderRadius: '14px', padding: '1rem 1.1rem' }}>
+                    <div style={{ fontSize: '15px', fontWeight: '800', color: 'white', marginBottom: '6px' }}>{ic} {t}</div>
+                    <div style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.55)', lineHeight: '1.55' }}>{d}</div>
+                  </div>
+                ))}
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '1.75rem' }}>
+                {['Solo responde a los números que tú autorizas, con los permisos que definas.', 'Antes de cualquier acción importante te pide confirmación.', 'Todo lo que hace queda registrado en el historial de tu cuenta.'].map(t => (
+                  <div key={t} style={{ display: 'flex', gap: '9px', fontSize: '13.5px', color: 'rgba(255,255,255,0.75)', lineHeight: '1.5' }}><span style={{ color: '#4ADE80', fontWeight: '800', flexShrink: 0 }}>🔒</span>{t}</div>
+                ))}
+              </div>
+              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                <button onClick={() => setPaso('registro')} style={{ height: '50px', padding: '0 28px', background: 'linear-gradient(135deg,#25D366,#10B981)', color: '#032016', border: 'none', borderRadius: '13px', fontSize: '15px', fontWeight: '800', cursor: 'pointer', boxShadow: '0 6px 24px rgba(37,211,102,0.35)' }}>Quiero mi asistente</button>
+                <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.45)' }}>Se activa como complemento en cualquier plan.</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -318,6 +420,27 @@ export default function Home() {
         </div>
       </section>
 
+      {/* EMISIÓN MASIVA */}
+      <section style={{ padding: isMobile ? '3rem 1.25rem' : '4rem 2rem', background: 'linear-gradient(135deg,#0A1830,#0E2246)', borderTop: '1px solid rgba(14,165,233,0.15)' }}>
+        <div style={{ maxWidth: '1150px', margin: '0 auto', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1.2fr', gap: isMobile ? '1.75rem' : '3rem', alignItems: 'center' }}>
+          <div>
+            <div style={eyebrow('rgba(14,165,233,0.14)', '#38BDF8')}>👥 REMUNERACIONES</div>
+            <h2 style={h2('white')}>Emisión masiva de liquidaciones y contratos.</h2>
+            <p style={{ fontSize: '15.5px', color: 'rgba(255,255,255,0.6)', lineHeight: '1.75', margin: 0 }}>
+              Emite las liquidaciones de toda una empresa en un solo paso y genera contratos de trabajo en lote, listos para firmar. Labori calcula AFP, salud, impuesto único y seguro de cesantía, y deja preparados Previred y el Libro de Remuneraciones Electrónico.
+            </p>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(3,1fr)', gap: '0.75rem' }}>
+            {[['📄', 'Liquidaciones masivas'], ['✍️', 'Contratos masivos'], ['📎', 'Anexos y finiquitos'], ['🏦', 'Archivo Previred'], ['📘', 'LRE para la DT'], ['📂', 'Expediente por trabajador']].map(([ic, t]) => (
+              <div key={t} style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(56,189,248,0.2)', borderRadius: '13px', padding: '1rem', textAlign: 'center' }}>
+                <div style={{ fontSize: '24px', marginBottom: '6px' }}>{ic}</div>
+                <div style={{ fontSize: '13px', fontWeight: '700', color: 'white' }}>{t}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 3 · ECOSISTEMA */}
       <section id="soluciones" style={{ padding: PAD, background: '#F8FAFC' }}>
         <div style={{ maxWidth: '1150px', margin: '0 auto' }}>
@@ -353,7 +476,7 @@ export default function Home() {
           </div>
 
           <p style={{ textAlign: 'center', fontSize: '12.5px', color: '#94A3B8', marginTop: '1.75rem' }}>
-            Gestión de Oficina, Contabilidad y RR.HH. vienen incluidos en todos los planes. Cobranza Inteligente y Labori AI Studio se contratan como complementos.
+            Gestión de Oficina, Contabilidad, RR.HH. e Integración SII vienen incluidos en todos los planes. La Cobranza Inteligente viene incluida en el Plan Corporativo Plus.
           </p>
         </div>
       </section>
@@ -428,98 +551,79 @@ export default function Home() {
 
       {/* 6 · PLANES */}
       <section id="planes" style={{ padding: PAD, background: 'linear-gradient(170deg,#060F1E,#0B1A33 60%,#060F1E)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-        <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '2.75rem' }}>
+        <div style={{ maxWidth: '1150px', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
             <div style={eyebrow('rgba(26,86,219,0.16)', '#60A5FA')}>PLANES Y PRECIOS</div>
-            <h2 style={h2('white')}>Elige el plan ideal para tu oficina.</h2>
-            <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.5)', margin: 0 }}>Desde contadores independientes hasta oficinas con grandes carteras de clientes.</p>
+            <h2 style={h2('white')}>Elige el plan según cuántas empresas administras.</h2>
+            <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.55)', margin: 0 }}>Todos los planes incluyen las mismas herramientas. La diferencia está en la cantidad de empresas y en la Cobranza Inteligente.</p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '1.25rem', marginBottom: '2.5rem' }}>
+          <div style={{ maxWidth: '760px', margin: '0 auto 2.5rem', background: 'linear-gradient(135deg,rgba(251,191,36,0.16),rgba(245,158,11,0.06))', border: '1px solid rgba(251,191,36,0.35)', borderRadius: '14px', padding: '12px 18px', textAlign: 'center', fontSize: '14px', color: '#FDE68A', lineHeight: '1.55' }}>
+            <strong>Promoción de lanzamiento:</strong> 50% de descuento en tus 3 primeros meses al contratar hasta el 31 de mayo de 2027. Desde el 4° mes pagas el valor normal del plan.
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3,1fr)', gap: '1.25rem', marginBottom: '2.25rem', alignItems: 'stretch' }}>
             {[
-              { nombre: 'Plan Profesional', precio: '1,5', limite: 'Hasta 60 empresas', destacado: false },
-              { nombre: 'Plan Corporativo', precio: '2,0', limite: 'Empresas ilimitadas', destacado: true },
+              { nombre: 'Plan Profesional', ideal: 'Contadores independientes', precio: '1,5', empresas: 'Hasta 60', sub: 'empresas', destacado: false, extra: [] },
+              { nombre: 'Plan Corporativo', ideal: 'Oficinas contables en crecimiento', precio: '2,0', empresas: 'Ilimitadas', sub: 'empresas', destacado: true, extra: [] },
+              { nombre: 'Plan Corporativo Plus', ideal: 'Oficinas que quieren automatizar su cobranza', precio: '3,2', empresas: 'Ilimitadas', sub: 'empresas + Cobranza Inteligente', destacado: false, plus: true, extra: ['Cobranza Inteligente incluida', 'Cobro automático por WhatsApp y correo', 'Convenios y links de pago'] },
             ].map(pl => (
               <div key={pl.nombre} style={{
-                position: 'relative',
-                background: pl.destacado ? 'linear-gradient(160deg,rgba(26,86,219,0.16),rgba(255,255,255,0.03))' : 'rgba(255,255,255,0.03)',
-                border: '1px solid ' + (pl.destacado ? 'rgba(59,130,246,0.5)' : 'rgba(255,255,255,0.1)'),
-                borderRadius: '20px', padding: '2rem 1.75rem',
-                boxShadow: pl.destacado ? '0 8px 40px rgba(26,86,219,0.22)' : 'none',
+                position: 'relative', display: 'flex', flexDirection: 'column',
+                background: pl.destacado ? 'linear-gradient(160deg,rgba(26,86,219,0.18),rgba(255,255,255,0.03))' : pl.plus ? 'linear-gradient(160deg,rgba(245,158,11,0.14),rgba(255,255,255,0.03))' : 'rgba(255,255,255,0.03)',
+                border: '1px solid ' + (pl.destacado ? 'rgba(59,130,246,0.55)' : pl.plus ? 'rgba(245,158,11,0.5)' : 'rgba(255,255,255,0.1)'),
+                borderRadius: '20px', padding: '2rem 1.6rem',
+                boxShadow: pl.destacado ? '0 8px 40px rgba(26,86,219,0.22)' : pl.plus ? '0 8px 40px rgba(245,158,11,0.14)' : 'none',
               }}>
-                {pl.destacado && (
-                  <span style={{ position: 'absolute', top: '-12px', left: '50%', transform: 'translateX(-50%)', background: 'linear-gradient(135deg,#1A56DB,#0EA5E9)', color: 'white', fontSize: '11px', fontWeight: '800', letterSpacing: '0.5px', padding: '5px 16px', borderRadius: '20px', whiteSpace: 'nowrap', boxShadow: '0 4px 14px rgba(26,86,219,0.45)' }}>Más elegido</span>
+                {(pl.destacado || pl.plus) && (
+                  <span style={{ position: 'absolute', top: '-12px', left: '50%', transform: 'translateX(-50%)', background: pl.plus ? 'linear-gradient(135deg,#F59E0B,#D97706)' : 'linear-gradient(135deg,#1A56DB,#0EA5E9)', color: 'white', fontSize: '11px', fontWeight: '800', letterSpacing: '0.5px', padding: '5px 16px', borderRadius: '20px', whiteSpace: 'nowrap' }}>{pl.plus ? 'Más completo' : 'Más elegido'}</span>
                 )}
-                <div style={{ fontSize: '17px', fontWeight: '800', color: 'white', marginBottom: '14px' }}>{pl.nombre}</div>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '5px' }}>
-                  <span style={{ fontSize: '44px', fontWeight: '900', color: 'white', letterSpacing: '-2px', lineHeight: 1 }}>{pl.precio}</span>
+                <div style={{ fontSize: '17px', fontWeight: '800', color: 'white', marginBottom: '4px' }}>{pl.nombre}</div>
+                <div style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.5)', marginBottom: '18px' }}>Ideal para {pl.ideal.toLowerCase()}</div>
+                <div style={{ background: 'rgba(0,200,255,0.08)', border: '1px solid rgba(0,200,255,0.25)', borderRadius: '14px', padding: '14px 16px', marginBottom: '18px', textAlign: 'center' }}>
+                  <div style={{ fontSize: '30px', fontWeight: '900', color: '#00c8ff', lineHeight: 1.05 }}>{pl.empresas}</div>
+                  <div style={{ fontSize: '13px', fontWeight: '700', color: 'rgba(255,255,255,0.8)', marginTop: '4px' }}>{pl.sub}</div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '4px' }}>
+                  <span style={{ fontSize: '42px', fontWeight: '900', color: 'white', letterSpacing: '-2px', lineHeight: 1 }}>{pl.precio}</span>
                   <span style={{ fontSize: '17px', fontWeight: '700', color: 'rgba(255,255,255,0.75)' }}>UF</span>
                 </div>
                 <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.55)', marginBottom: '18px' }}>+ IVA al mes</div>
-                <div style={{ fontSize: '13px', fontWeight: '700', color: '#00c8ff', paddingBottom: '14px', marginBottom: '14px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>{pl.limite}</div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '22px' }}>
-                  {['Gestión de Oficina Contable', 'Sistema de Contabilidad', 'Recursos Humanos y Remuneraciones', 'Integración SII y AutoBalance', 'Portal gratuito para tus clientes'].map(f => (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '9px', marginBottom: '22px', flex: 1 }}>
+                  {['Gestión de Oficina Contable', 'Sistema de Contabilidad', 'Remuneraciones con emisión masiva', 'Integración SII y AutoBalance', 'Portal gratuito para tus clientes', ...pl.extra].map((f, i) => (
                     <div key={f} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <span style={{ color: '#4ADE80', fontSize: '14px', fontWeight: '700', flexShrink: 0 }}>✓</span>
-                      <span style={{ fontSize: '13.5px', color: 'rgba(255,255,255,0.78)' }}>{f}</span>
+                      <span style={{ color: i >= 5 ? '#FBBF24' : '#4ADE80', fontSize: '14px', fontWeight: '700', flexShrink: 0 }}>{i >= 5 ? '★' : '✓'}</span>
+                      <span style={{ fontSize: '13.5px', color: i >= 5 ? '#FDE68A' : 'rgba(255,255,255,0.78)', fontWeight: i >= 5 ? '700' : '400' }}>{f}</span>
                     </div>
                   ))}
                 </div>
                 <button onClick={() => setPaso('registro')} style={{
                   width: '100%', height: '46px',
-                  background: pl.destacado ? 'linear-gradient(135deg,#1A56DB,#0EA5E9)' : 'rgba(255,255,255,0.08)',
-                  border: pl.destacado ? 'none' : '1px solid rgba(255,255,255,0.18)',
+                  background: pl.destacado ? 'linear-gradient(135deg,#1A56DB,#0EA5E9)' : pl.plus ? 'linear-gradient(135deg,#F59E0B,#D97706)' : 'rgba(255,255,255,0.08)',
+                  border: pl.destacado || pl.plus ? 'none' : '1px solid rgba(255,255,255,0.18)',
                   borderRadius: '12px', color: 'white', fontSize: '14.5px', fontWeight: '700', cursor: 'pointer',
-                  boxShadow: pl.destacado ? '0 4px 18px rgba(26,86,219,0.4)' : 'none',
                 }}>Comenzar gratis</button>
               </div>
             ))}
           </div>
 
-          {/* COMPLEMENTOS */}
-          <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.09)', borderRadius: '18px', padding: isMobile ? '1.4rem' : '1.75rem' }}>
-            <div style={{ textAlign: 'center', marginBottom: '1.25rem' }}>
-              <div style={{ fontSize: '15px', fontWeight: '800', color: 'white', marginBottom: '4px' }}>Potencia tu experiencia con complementos</div>
-              <div style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.5)' }}>Se contratan aparte y funcionan con cualquier plan</div>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '1rem' }}>
-              {[
-                { nombre: 'Labori AI Studio', precio: '1,0', icono: '✨', color: '#A78BFA', desc: 'Documentos legales, cartas al SII, cláusulas e informes con IA.', detalle: ['40 consultas especializadas al mes', 'Entrega la normativa usada como respaldo', 'Objetos sociales y cláusulas de arbitraje', 'Comodatos, poderes y mandatos', 'Artículo 38 bis y depurador de F29', 'Generación ilimitada de documentos'] },
-                { nombre: 'Cobranza Inteligente', precio: '1,5', icono: '⚡', color: '#F59E0B', desc: 'IA que cobra por WhatsApp y correo, y rastrea cada deudor.', detalle: ['Labori Talk: IA de cobranza 24/7', 'WhatsApp y correo automáticos', 'Convenios de pago', 'Links de pago con Mercado Pago', 'Portal del deudor', 'Cartera en tiempo real'] },
-              ].map(ad => (
-                <div key={ad.nombre} style={{ position: 'relative', background: 'rgba(255,255,255,0.035)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '15px', padding: '1.4rem' }}>
-                  <span style={{ position: 'absolute', top: '13px', right: '13px', fontSize: '9.5px', fontWeight: '800', letterSpacing: '0.5px', textTransform: 'uppercase', background: ad.color + '22', color: ad.color, border: '1px solid ' + ad.color + '44', padding: '3px 9px', borderRadius: '20px' }}>Adicional</span>
-                  <div style={{ fontSize: '22px', marginBottom: '8px' }}>{ad.icono}</div>
-                  <div style={{ fontSize: '15px', fontWeight: '800', color: 'white', marginBottom: '10px' }}>{ad.nombre}</div>
-                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', marginBottom: '3px' }}>
-                    <span style={{ fontSize: '28px', fontWeight: '900', color: 'white', letterSpacing: '-1px', lineHeight: 1 }}>{ad.precio}</span>
-                    <span style={{ fontSize: '13.5px', fontWeight: '700', color: 'rgba(255,255,255,0.75)' }}>UF</span>
-                  </div>
-                  <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.5)', marginBottom: '12px' }}>+ IVA al mes</div>
-                  <div style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.6)', lineHeight: '1.6', marginBottom: '12px' }}>{ad.desc}</div>
-                  <details>
-                    <summary style={{ fontSize: '12px', fontWeight: '700', color: ad.color, cursor: 'pointer', listStyle: 'none', outline: 'none' }}>Ver características +</summary>
-                    <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                      {ad.detalle.map(d => (
-                        <div key={d} style={{ display: 'flex', gap: '7px', fontSize: '12px', color: 'rgba(255,255,255,0.6)', lineHeight: '1.5' }}>
-                          <span style={{ color: ad.color, flexShrink: 0 }}>✓</span>{d}
-                        </div>
-                      ))}
-                    </div>
-                  </details>
-                </div>
-              ))}
+          {/* COMPLEMENTOS (solo mención) */}
+          <div style={{ background: 'linear-gradient(135deg,rgba(167,139,250,0.12),rgba(0,200,255,0.06))', border: '1px solid rgba(167,139,250,0.3)', borderRadius: '18px', padding: isMobile ? '1.4rem' : '1.6rem 2rem', display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: 'center', gap: isMobile ? '1rem' : '1.75rem', textAlign: isMobile ? 'center' : 'left' }}>
+            <div style={{ fontSize: '34px' }}>🚀</div>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: '17px', fontWeight: '800', color: 'white', marginBottom: '4px' }}>Lleva Labori a otro nivel con complementos</div>
+              <div style={{ fontSize: '13.5px', color: 'rgba(255,255,255,0.6)', lineHeight: '1.6' }}>Cuando lo necesites, suma desde Mi Plan herramientas que hacen tu sistema mucho más potente, como el Asistente Virtual por WhatsApp o la facturación electrónica. Funcionan con cualquier plan.</div>
             </div>
           </div>
 
           <p style={{ textAlign: 'center', color: 'rgba(255,255,255,0.45)', fontSize: '12.5px', marginTop: '1.5rem', lineHeight: '1.6' }}>
-            Todos los planes incluyen 15 días de prueba gratis. Máximo 3 editores + 15 visores. Precios en UF + IVA, cobrados en pesos según la UF del primer día de cada mes.
+            Todos los planes incluyen 15 días de prueba gratis. Máximo 3 editores + 15 visores. Valores en UF + IVA, cobrados mensualmente en pesos.
           </p>
         </div>
       </section>
 
       {/* 7 · FAQ + CTA FINAL */}
-      <section style={{ padding: PAD, background: '#060F1E' }}>
+      <section id="faq" style={{ padding: PAD, background: '#060F1E' }}>
         <div style={{ maxWidth: '720px', margin: '0 auto' }}>
           <h2 style={{ ...h2('white'), textAlign: 'center', marginBottom: '2rem' }}>Preguntas frecuentes</h2>
           {faq.map(([p, r]) => (
@@ -537,7 +641,10 @@ export default function Home() {
           <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.5)', margin: '0 auto 2rem', lineHeight: '1.7', maxWidth: '560px' }}>
             Automatiza procesos, centraliza tus clientes y descubre todo lo que puedes lograr con Labori.
           </p>
-          <button onClick={() => setPaso('registro')} style={{ ...btnPrincipal, height: '56px', padding: isMobile ? '0 26px' : '0 40px', fontSize: isMobile ? '15.5px' : '17px', borderRadius: '14px' }}>Comenzar mis 15 días gratis</button>
+          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button onClick={() => setPaso('registro')} style={{ ...btnPrincipal, height: '56px', padding: isMobile ? '0 26px' : '0 40px', fontSize: isMobile ? '15.5px' : '17px', borderRadius: '14px' }}>Comenzar mis 15 días gratis</button>
+            <a href={WSP_DEMO} target="_blank" rel="noopener noreferrer" style={{ ...btnSecundario, height: '56px', padding: isMobile ? '0 24px' : '0 32px', fontSize: isMobile ? '15px' : '16px', borderRadius: '14px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', boxSizing: 'border-box' }}>Agendar demostración</a>
+          </div>
         </div>
       </section>
 
@@ -549,18 +656,22 @@ export default function Home() {
             <a href="/terminos" style={{ color: 'rgba(255,255,255,0.35)', fontSize: '12.5px', textDecoration: 'none' }}>Términos</a>
             <a href="/privacidad" style={{ color: 'rgba(255,255,255,0.35)', fontSize: '12.5px', textDecoration: 'none' }}>Privacidad</a>
             <a href="https://gc-gestion.online" style={{ color: 'rgba(255,255,255,0.35)', fontSize: '12.5px', textDecoration: 'none' }}>Iniciar sesión</a>
-            <a href="mailto:notificaciones@grupocontadores.cl" style={{ color: 'rgba(255,255,255,0.35)', fontSize: '12.5px', textDecoration: 'none' }}>Contacto</a>
+            <a href="mailto:asistencia@soporte-labori.cl" style={{ color: 'rgba(255,255,255,0.35)', fontSize: '12.5px', textDecoration: 'none' }}>Contacto</a>
           </div>
           <p style={{ color: 'rgba(255,255,255,0.18)', fontSize: '11.5px', margin: 0, width: isMobile ? '100%' : 'auto' }}>2026 Labori · Hecho por contadores para contadores · Chile</p>
         </div>
       </footer>
 
+      {/* WHATSAPP COMERCIAL */}
+      <a href={WSP_DEMO} target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp" style={{ position: 'fixed', right: isMobile ? '14px' : '22px', bottom: isMobile ? '84px' : '22px', zIndex: 98, width: isMobile ? '50px' : '56px', height: isMobile ? '50px' : '56px', borderRadius: '50%', background: '#25D366', boxShadow: '0 8px 24px rgba(37,211,102,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.1c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.14-.18-1.1-1.46-1.1-2.79 0-1.33.7-1.98.95-2.25.24-.27.53-.34.71-.34l.51.01c.16.01.38-.06.6.46.23.54.77 1.87.84 2.01.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.12.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.33z"/></svg>
+      </a>
+
       {/* CTA FIJO MOVIL */}
       {isMobile && (
-        <div style={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 99, background: 'rgba(6,15,30,0.96)', backdropFilter: 'blur(16px)', borderTop: '1px solid rgba(255,255,255,0.1)', padding: '10px 14px calc(10px + env(safe-area-inset-bottom))' }}>
-          <button onClick={() => setPaso('registro')} style={{ ...btnPrincipal, width: '100%', height: '48px', fontSize: '14.5px', borderRadius: '12px' }}>
-            Prueba Labori gratis por 15 días
-          </button>
+        <div style={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 99, background: 'rgba(6,15,30,0.96)', backdropFilter: 'blur(16px)', borderTop: '1px solid rgba(255,255,255,0.1)', padding: '10px 14px calc(10px + env(safe-area-inset-bottom))', display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '8px' }}>
+          <button onClick={() => irA('planes')} style={{ ...btnSecundario, height: '48px', fontSize: '14px', borderRadius: '12px' }}>Ver planes</button>
+          <button onClick={() => setPaso('registro')} style={{ ...btnPrincipal, height: '48px', fontSize: '14.5px', borderRadius: '12px' }}>Probar 15 días gratis</button>
         </div>
       )}
     </div>
