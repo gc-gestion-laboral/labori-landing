@@ -64,10 +64,10 @@ export default function Home() {
   const [cargando, setCargando] = useState(false);
   const [trialFin, setTrialFin] = useState(null);
   const [statsRef, statsInView] = useInView();
-  const empresasN = useCountUp(2500, 2000, statsInView);
-  const docs = useCountUp(8500, 2000, statsInView);
-  const tiempo = useCountUp(83, 2000, statsInView);
-  const horas = useCountUp(18, 2000, statsInView);
+  const empresasN = 2500;
+  const docs = 8500;
+  const tiempo = 83;
+  const horas = 18;
   const [menu, setMenu] = useState(false);
 
   const irA = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); };
@@ -326,7 +326,7 @@ export default function Home() {
               </div>
               <div style={{ padding: '16px 12px', display: 'flex', flexDirection: 'column', gap: '9px', background: '#0B141A' }}>
                 {[
-                  ['yo', 'Envíame las liquidaciones de diciembre de Fuego Sureño'],
+                  ['yo', 'Envíame las liquidaciones de diciembre de Panadería Los Robles'],
                   ['ia', 'Listo ✅ Te envío las 6 liquidaciones de diciembre en PDF. Total líquido: $4.203.359.'],
                   ['yo', '¿Qué empresas tienen liquidaciones pendientes este mes?'],
                   ['ia', 'De tu cartera, 4 empresas tienen trabajadores sin liquidar. La que más tiene es Constructora Andes (12). ¿Las emito?'],
