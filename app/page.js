@@ -645,14 +645,14 @@ export default function Home() {
           </div>
 
           <div style={{ maxWidth: '760px', margin: '0 auto 2.5rem', background: 'linear-gradient(135deg,rgba(251,191,36,0.16),rgba(245,158,11,0.06))', border: '1px solid rgba(251,191,36,0.35)', borderRadius: '14px', padding: '12px 18px', textAlign: 'center', fontSize: '14px', color: '#FDE68A', lineHeight: '1.55' }}>
-            <strong>Promoción de lanzamiento:</strong> 50% de descuento en tus 3 primeros meses al contratar hasta el 31 de mayo de 2027. Desde el 4° mes pagas el valor normal del plan.
+            <strong>🎉 Oferta exclusiva por tiempo limitado:</strong> 50% de descuento en tus 3 primeros meses al contratar hasta el 31 de mayo de 2027. Desde el 4° mes pagas el valor normal del plan.
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3,1fr)', gap: '1.25rem', marginBottom: '2.25rem', alignItems: 'stretch' }}>
             {[
               { nombre: 'Plan Profesional', ideal: 'Contadores independientes', precio: '1,5', empresas: 'Hasta 60', sub: 'empresas', destacado: false, extra: [] },
               { nombre: 'Plan Corporativo', ideal: 'Oficinas contables en crecimiento', precio: '2,0', empresas: 'Ilimitadas', sub: 'empresas', destacado: true, extra: [] },
-              { nombre: 'Plan Corporativo Plus', ideal: 'Oficinas que quieren automatizar su cobranza', precio: '3,2', empresas: 'Ilimitadas', sub: 'empresas + Cobranza Inteligente', destacado: false, plus: true, extra: ['Cobranza Inteligente incluida', 'Cobro automático por WhatsApp y correo', 'Convenios y links de pago'] },
+              { nombre: 'Plan Corporativo Plus', ideal: 'Oficinas con cobranza automática', precio: '3,2', empresas: 'Ilimitadas', sub: 'empresas + Cobranza Inteligente', destacado: false, plus: true, extra: ['Cobranza Inteligente incluida', 'Cobro automático por WhatsApp y correo', 'Convenios y links de pago'] },
             ].map(pl => (
               <div key={pl.nombre} style={{
                 position: 'relative', display: 'flex', flexDirection: 'column',
@@ -666,9 +666,10 @@ export default function Home() {
                 )}
                 <div style={{ fontSize: '17px', fontWeight: '800', color: 'white', marginBottom: '4px' }}>{pl.nombre}</div>
                 <div style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.5)', marginBottom: '18px' }}>Ideal para {pl.ideal.toLowerCase()}</div>
-                <div style={{ background: 'rgba(0,200,255,0.08)', border: '1px solid rgba(0,200,255,0.25)', borderRadius: '14px', padding: '14px 16px', marginBottom: '18px', textAlign: 'center' }}>
+                <div style={{ background: 'rgba(0,200,255,0.08)', border: '1px solid rgba(0,200,255,0.25)', borderRadius: '14px', padding: '14px 16px', marginBottom: '18px', textAlign: 'center', minHeight: isMobile ? 0 : '104px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                  <div style={{ fontSize: '13px', fontWeight: '700', color: 'rgba(255,255,255,0.8)', marginBottom: '4px' }}>Empresas</div>
                   <div style={{ fontSize: '30px', fontWeight: '900', color: '#00c8ff', lineHeight: 1.05 }}>{pl.empresas}</div>
-                  <div style={{ fontSize: '13px', fontWeight: '700', color: 'rgba(255,255,255,0.8)', marginTop: '4px' }}>{pl.sub}</div>
+                  {pl.plus && <div style={{ fontSize: '13px', fontWeight: '700', color: '#FBBF24', marginTop: '6px' }}>+ Cobranza Inteligente</div>}
                 </div>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '4px' }}>
                   <span style={{ fontSize: '42px', fontWeight: '900', color: 'white', letterSpacing: '-2px', lineHeight: 1 }}>{pl.precio}</span>
