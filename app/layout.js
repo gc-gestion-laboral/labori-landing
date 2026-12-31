@@ -24,7 +24,8 @@ export default function RootLayout({ children }) {
     <html lang="es">
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" href="/logo192.png" />
+        <link rel="apple-touch-icon" href="/logo192.png" />
         <link rel="preconnect" href="https://gc-gestion.online" />
       </head>
       <body style={{margin:0,padding:0,fontFamily:'-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',background:'#060F1E'}}>
