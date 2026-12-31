@@ -242,7 +242,7 @@ export default function Home() {
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: isMobile ? '8px 14px' : '10px 22px', margin: '0 auto 2rem', maxWidth: '760px' }}>
-            {['Integración con el SII', 'Contabilidad y remuneraciones multiempresa', 'Asistente virtual por WhatsApp', 'Portal gratuito para tus clientes'].map(t => (
+            {['Integrado con SII, Previred y la DT', 'Contabilidad y remuneraciones multiempresa', 'Asistente virtual por WhatsApp', 'Portal gratuito para tus clientes'].map(t => (
               <span key={t} style={{ fontSize: isMobile ? '13px' : '14px', color: 'rgba(255,255,255,0.8)', display: 'inline-flex', alignItems: 'center', gap: '7px' }}><span style={{ color: '#4ADE80', fontWeight: '800' }}>✓</span>{t}</span>
             ))}
           </div>
@@ -527,6 +527,92 @@ export default function Home() {
         </div>
       </section>
 
+      {/* SII + PREVIRED + DT EN UNA SOLA PLATAFORMA */}
+      <section style={{ padding: isMobile ? '2.25rem 1.25rem' : '2.75rem 2rem', background: 'linear-gradient(90deg,#0B1D3F,#102B5C 50%,#0B1D3F)', borderTop: '1px solid rgba(56,189,248,0.2)', borderBottom: '1px solid rgba(56,189,248,0.2)' }}>
+        <div style={{ maxWidth: '1150px', margin: '0 auto', display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: 'center', justifyContent: 'space-between', gap: '1.5rem', textAlign: isMobile ? 'center' : 'left' }}>
+          <div>
+            <div style={{ fontSize: '12px', fontWeight: '800', letterSpacing: '0.12em', color: '#38BDF8', marginBottom: '6px' }}>TODO CONECTADO</div>
+            <div style={{ fontSize: isMobile ? '22px' : '28px', fontWeight: '900', color: 'white', lineHeight: '1.2' }}>SII, Previred y Dirección del Trabajo,<br /><span style={{ color: '#38BDF8' }}>en una sola plataforma.</span></div>
+          </div>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+            {[['SII', 'Contabilidad y F29'], ['Previred', 'Nóminas previsionales'], ['DT', 'Contratos y finiquitos']].map(([t, d]) => (
+              <div key={t} style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(56,189,248,0.35)', borderRadius: '14px', padding: '12px 18px', minWidth: '150px', textAlign: 'center' }}>
+                <div style={{ fontSize: '20px', fontWeight: '900', color: 'white' }}>{t}</div>
+                <div style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.6)' }}>{d}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PREVIRED */}
+      <section id="previred" style={{ padding: PAD, background: 'radial-gradient(ellipse at 80% 50%, rgba(0,140,255,0.15), transparent 60%), linear-gradient(135deg,#050E1D,#081A33 55%,#050E1D)', overflow: 'hidden' }}>
+        <div style={{ maxWidth: '1150px', margin: '0 auto', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.05fr 1fr', gap: isMobile ? '2.25rem' : '3.5rem', alignItems: 'center' }}>
+          <div>
+            <div style={{ display: 'inline-flex', border: '1.5px solid rgba(56,189,248,0.6)', borderRadius: '20px', padding: '6px 16px', fontSize: '12px', fontWeight: '800', letterSpacing: '0.16em', color: 'white', marginBottom: '1.25rem' }}>REMUNERACIONES · PREVIRED</div>
+            <h2 style={{ fontSize: 'clamp(30px,4.2vw,50px)', fontWeight: '900', color: 'white', margin: '0 0 1rem', lineHeight: '1.1', letterSpacing: '-1px' }}>Carga tus nóminas en Previred <span style={{ color: '#38BDF8' }}>automáticamente.</span></h2>
+            <p style={{ fontSize: isMobile ? '15px' : '17px', color: 'rgba(255,255,255,0.72)', lineHeight: '1.65', margin: '0 0 1.5rem' }}>Labori genera la planilla desde tus liquidaciones y la carga en Previred. <strong style={{ color: 'white' }}>Tú conservas el control del pago.</strong></p>
+            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '0.7rem', marginBottom: '1.9rem' }}>
+              {['Carga automática de nóminas previsionales', 'Certificados de cotizaciones por trabajador', 'Descarga de planillas pagadas', 'Consulta de moras presuntas en la DT', 'Gestión de planillas atrasadas', 'Archivos para el F30-1'].map(t => (
+                <div key={t} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '14.5px', color: 'rgba(255,255,255,0.88)', fontWeight: '600', lineHeight: '1.4' }}>
+                  <span style={{ width: '22px', height: '22px', borderRadius: '50%', background: 'rgba(34,197,94,0.18)', color: '#4ADE80', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '900', flexShrink: 0 }}>✓</span>{t}
+                </div>
+              ))}
+            </div>
+            <a href={WSP_DEMO} target="_blank" rel="noopener noreferrer" style={{ height: '56px', padding: '0 30px', background: 'linear-gradient(135deg,#1D4ED8,#38BDF8)', color: 'white', borderRadius: '14px', fontSize: '17px', fontWeight: '800', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '12px', boxShadow: '0 8px 30px rgba(29,99,237,0.4)' }}>Agendar demostración <span style={{ fontSize: '20px' }}>→</span></a>
+          </div>
+          <div style={{ background: 'linear-gradient(160deg,#0D1B33,#0A1428)', border: '1.5px solid rgba(148,190,255,0.4)', borderRadius: '24px', padding: isMobile ? '1.5rem' : '2rem', boxShadow: '0 0 50px rgba(30,140,255,0.2)' }}>
+            <div style={{ fontSize: isMobile ? '20px' : '24px', fontWeight: '900', color: 'white', marginBottom: '1.1rem' }}>Labori<span style={{ color: '#38BDF8' }}>X</span> <span style={{ color: 'rgba(255,255,255,0.5)', margin: '0 6px' }}>/</span> Portal Previred</div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', border: '1.5px solid rgba(148,190,255,0.35)', borderRadius: '12px', padding: '12px 16px', color: 'white', fontSize: '16px', marginBottom: '1.25rem' }}>Noviembre 2026 <span style={{ color: 'rgba(255,255,255,0.7)' }}>⌄</span></div>
+            <div style={{ fontSize: '19px', fontWeight: '900', color: 'white', marginBottom: '0.8rem' }}>Carga de nómina</div>
+            <div style={{ height: '12px', borderRadius: '8px', background: 'linear-gradient(90deg,#1D63ED,#38BDF8)', marginBottom: '1.1rem' }} />
+            {['Planilla generada', 'Nómina cargada en Previred'].map(t => (
+              <div key={t} style={{ display: 'flex', alignItems: 'center', gap: '14px', border: '1px solid rgba(148,190,255,0.25)', borderRadius: '12px', padding: '12px 16px', marginBottom: '0.7rem', color: 'white', fontSize: '15.5px' }}>
+                <span style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#22C55E', color: 'white', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '15px' }}>✓</span>{t}
+              </div>
+            ))}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', border: '1.5px solid #F59E0B', background: 'rgba(245,158,11,0.12)', borderRadius: '12px', padding: '14px 16px', marginTop: '1.1rem', color: '#FBBF24', fontSize: '16.5px', fontWeight: '800' }}>
+              <span style={{ fontSize: '22px' }}>🕒</span>Pago pendiente en Previred
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* DIRECCIÓN DEL TRABAJO */}
+      <section id="dt" style={{ padding: PAD, background: 'radial-gradient(ellipse at 20% 50%, rgba(0,140,255,0.15), transparent 60%), linear-gradient(135deg,#050E1D,#081A33 55%,#050E1D)', borderTop: '1px solid rgba(0,200,255,0.1)', overflow: 'hidden' }}>
+        <div style={{ maxWidth: '1150px', margin: '0 auto', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1.05fr', gap: isMobile ? '2.25rem' : '3.5rem', alignItems: 'center' }}>
+          <div style={{ order: isMobile ? 2 : 1, background: 'linear-gradient(160deg,#0D1B33,#0A1428)', border: '1.5px solid rgba(148,190,255,0.4)', borderRadius: '24px', padding: isMobile ? '1.5rem' : '2rem', boxShadow: '0 0 50px rgba(30,140,255,0.2)' }}>
+            <div style={{ fontSize: isMobile ? '20px' : '24px', fontWeight: '900', color: 'white', marginBottom: '1rem' }}>Labori<span style={{ color: '#38BDF8' }}>X</span> <span style={{ color: 'rgba(255,255,255,0.5)', margin: '0 6px' }}>/</span> Gestión DT</div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', paddingBottom: '1rem', borderBottom: '1px solid rgba(148,190,255,0.2)', marginBottom: '1rem', flexWrap: 'wrap' }}>
+              <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: '16px' }}>Contratos laborales</span>
+              <span style={{ border: '1.5px solid #22C55E', background: 'rgba(34,197,94,0.12)', color: '#4ADE80', borderRadius: '10px', padding: '5px 12px', fontSize: '13px', fontWeight: '700' }}>🔌 Extensión conectada</span>
+            </div>
+            {[['Contrato 001', true], ['Contrato 002', true], ['Contrato 003', false]].map(([t, ok]) => (
+              <div key={t} style={{ display: 'flex', alignItems: 'center', gap: '14px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(148,190,255,0.18)', borderRadius: '12px', padding: '12px 14px', marginBottom: '0.7rem' }}>
+                <span style={{ width: '24px', height: '24px', borderRadius: '6px', border: ok ? 'none' : '2px solid rgba(255,255,255,0.6)', background: ok ? '#1D63ED' : 'transparent', color: 'white', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '14px', flexShrink: 0 }}>{ok ? '✓' : ''}</span>
+                <span style={{ flex: 1, color: 'white', fontSize: '16px', fontWeight: '800' }}>{t}</span>
+                <span style={{ border: '1.5px solid ' + (ok ? '#22C55E' : '#F59E0B'), background: ok ? 'rgba(34,197,94,0.12)' : 'rgba(245,158,11,0.14)', color: ok ? '#4ADE80' : '#FBBF24', borderRadius: '10px', padding: '5px 10px', fontSize: '12.5px', fontWeight: '700', whiteSpace: 'nowrap' }}>{ok ? '✓ Listo para enviar' : '⚠ Revisar datos'}</span>
+              </div>
+            ))}
+            <div style={{ marginTop: '1.1rem', height: '50px', borderRadius: '12px', background: 'linear-gradient(135deg,#1D63ED,#3B82F6)', color: 'white', fontSize: '16px', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Registrar seleccionados (2)</div>
+          </div>
+          <div style={{ order: isMobile ? 1 : 2 }}>
+            <div style={{ fontSize: '12.5px', fontWeight: '800', letterSpacing: '0.16em', color: '#38BDF8', marginBottom: '1rem' }}>GESTIÓN LABORAL · DIRECCIÓN DEL TRABAJO</div>
+            <h2 style={{ fontSize: 'clamp(30px,4.2vw,50px)', fontWeight: '900', color: 'white', margin: '0 0 1rem', lineHeight: '1.1', letterSpacing: '-1px' }}>Automatiza el registro de contratos <span style={{ color: '#38BDF8' }}>en Mi DT.</span></h2>
+            <p style={{ fontSize: isMobile ? '15px' : '17px', color: 'rgba(255,255,255,0.72)', lineHeight: '1.65', margin: '0 0 1.5rem' }}>Revisa los datos y selecciona los contratos. La extensión Labori DT los registra por ti.</p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.9rem' }}>
+              {[['🔎', 'Detecta antecedentes incompletos', 'Te avisa qué datos faltan antes de enviar.'], ['☑️', 'Selección múltiple de contratos', 'Registra varios contratos en un solo paso.'], ['📄', 'Finiquitos y términos de contrato', 'También gestiona los términos de la relación laboral.'], ['🔌', 'Extensión Labori DT', 'Automatiza el registro directamente en Mi DT.']].map(([ic, t, d]) => (
+                <div key={t} style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
+                  <span style={{ width: '48px', height: '48px', borderRadius: '13px', border: '1.5px solid rgba(148,190,255,0.35)', background: 'rgba(255,255,255,0.04)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', flexShrink: 0 }}>{ic}</span>
+                  <div><div style={{ color: 'white', fontWeight: '800', fontSize: '16px' }}>{t}</div><div style={{ color: 'rgba(255,255,255,0.6)', fontSize: '13.5px' }}>{d}</div></div>
+                </div>
+              ))}
+            </div>
+            <a href={WSP_DEMO} target="_blank" rel="noopener noreferrer" style={{ height: '56px', padding: '0 30px', background: 'linear-gradient(135deg,#1D4ED8,#38BDF8)', color: 'white', borderRadius: '14px', fontSize: '17px', fontWeight: '800', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '12px', boxShadow: '0 8px 30px rgba(29,99,237,0.4)' }}>Agendar demostración <span style={{ fontSize: '20px' }}>→</span></a>
+          </div>
+        </div>
+      </section>
+
       {/* 3 · ECOSISTEMA */}
       <section id="soluciones" style={{ padding: PAD, background: '#F8FAFC' }}>
         <div style={{ maxWidth: '1150px', margin: '0 auto' }}>
@@ -609,32 +695,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5 · VIDEO */}
-      <section id="video" style={{ padding: PAD, background: '#060F1E' }}>
-        <div style={{ maxWidth: '880px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '2.25rem' }}>
-            <div style={eyebrow('rgba(0,200,255,0.1)', '#00c8ff')}>▶ VIDEO EXPLICATIVO</div>
-            <h2 style={h2('white')}>Conoce Labori por dentro.</h2>
-            <p style={{ fontSize: '15.5px', color: 'rgba(255,255,255,0.55)', margin: '0 auto', lineHeight: '1.7', maxWidth: '580px' }}>
-              Descubre cómo funciona la plataforma y las herramientas que pueden transformar la gestión de tu oficina contable.
-            </p>
-          </div>
-          <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, borderRadius: isMobile ? '12px' : '18px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.12)', boxShadow: '0 20px 60px rgba(0,0,0,0.5)' }}>
-            <iframe
-              src="https://www.youtube.com/embed/mihOA_hOiRg"
-              title="Conoce Labori"
-              loading="lazy"
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 'none' }}
-            />
-          </div>
-          <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-            <button onClick={() => setPaso('registro')} style={{ ...btnPrincipal, height: '50px', padding: '0 32px', fontSize: '15px' }}>Probar gratis 15 días</button>
-          </div>
-        </div>
-      </section>
-
       {/* 6 · PLANES */}
       <section id="planes" style={{ padding: PAD, background: 'linear-gradient(170deg,#060F1E,#0B1A33 60%,#060F1E)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
         <div style={{ maxWidth: '1150px', margin: '0 auto' }}>
@@ -713,6 +773,32 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5 · VIDEO */}
+      <section id="video" style={{ padding: PAD, background: '#060F1E' }}>
+        <div style={{ maxWidth: '880px', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2.25rem' }}>
+            <div style={eyebrow('rgba(0,200,255,0.1)', '#00c8ff')}>▶ VIDEO EXPLICATIVO</div>
+            <h2 style={h2('white')}>Conoce Labori por dentro.</h2>
+            <p style={{ fontSize: '15.5px', color: 'rgba(255,255,255,0.55)', margin: '0 auto', lineHeight: '1.7', maxWidth: '580px' }}>
+              Descubre cómo funciona la plataforma y las herramientas que pueden transformar la gestión de tu oficina contable.
+            </p>
+          </div>
+          <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, borderRadius: isMobile ? '12px' : '18px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.12)', boxShadow: '0 20px 60px rgba(0,0,0,0.5)' }}>
+            <iframe
+              src="https://www.youtube.com/embed/mihOA_hOiRg"
+              title="Conoce Labori"
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 'none' }}
+            />
+          </div>
+          <div style={{ textAlign: 'center', marginTop: '2rem' }}>
+            <button onClick={() => setPaso('registro')} style={{ ...btnPrincipal, height: '50px', padding: '0 32px', fontSize: '15px' }}>Probar gratis 15 días</button>
           </div>
         </div>
       </section>
