@@ -645,7 +645,7 @@ export default function Home() {
           </div>
 
           <div style={{ maxWidth: '760px', margin: '0 auto 2.5rem', background: 'linear-gradient(135deg,rgba(251,191,36,0.16),rgba(245,158,11,0.06))', border: '1px solid rgba(251,191,36,0.35)', borderRadius: '14px', padding: '12px 18px', textAlign: 'center', fontSize: '14px', color: '#FDE68A', lineHeight: '1.55' }}>
-            <strong>🎉 Oferta exclusiva por tiempo limitado:</strong> 50% de descuento en tus 3 primeros meses al contratar hasta el 31 de mayo de 2027. Desde el 4° mes pagas el valor normal del plan.
+            <strong>🎉 Oferta exclusiva por tiempo limitado:</strong> 50% de descuento en tus 3 primeros meses al contratar. Desde el 4° mes pagas el valor normal del plan.
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3,1fr)', gap: '1.25rem', marginBottom: '2.25rem', alignItems: 'stretch' }}>
