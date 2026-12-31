@@ -420,6 +420,92 @@ export default function Home() {
         </div>
       </section>
 
+      {/* F29 DIRECTO AL SII */}
+      <section id="f29" style={{ padding: PAD, background: 'radial-gradient(ellipse at 75% 40%, rgba(0,140,255,0.16), transparent 60%), linear-gradient(135deg,#050E1D,#081A33 55%,#050E1D)', borderTop: '1px solid rgba(0,200,255,0.12)', overflow: 'hidden' }}>
+        <div style={{ maxWidth: '1180px', margin: '0 auto', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '0.95fr 1.05fr', gap: isMobile ? '2.5rem' : '3rem', alignItems: 'center' }}>
+          <div>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(0,140,255,0.12)', border: '1px solid rgba(0,170,255,0.45)', borderRadius: '14px', padding: '8px 18px', marginBottom: '1.4rem' }}>
+              <span style={{ color: '#FACC15', fontSize: '18px' }}>⚡</span><span style={{ color: 'white', fontWeight: '800', fontSize: '16px' }}>F29 Automático</span>
+            </div>
+            <h2 style={{ fontSize: 'clamp(30px,4.4vw,52px)', fontWeight: '900', color: 'white', margin: '0 0 1rem', lineHeight: '1.1', letterSpacing: '-1px' }}>Declara y guarda el F29 directamente en el <span style={{ color: '#1EA7FF' }}>SII.</span></h2>
+            <p style={{ fontSize: isMobile ? '15px' : '17px', color: 'rgba(255,255,255,0.72)', lineHeight: '1.65', margin: '0 0 1.75rem' }}>Prepara, revisa y envía tu Declaración Mensual (F29) desde Labori. El formulario queda guardado automáticamente en tu cuenta del SII, sin salir del sistema.</p>
+            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '0.85rem', marginBottom: '2rem' }}>
+              {[
+                { t: 'Envío directo al SII', d: 'Guarda el F29 en tu cuenta del SII sin salir del sistema.', i: <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" /> },
+                { t: 'Revisión antes de enviar', d: 'Compara con el RCV y te avisa las diferencias antes de guardar.', i: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M9 15l2 2 4-4" /></> },
+                { t: 'Prefill desde el SII', d: 'Trae la información de compras y ventas automáticamente.', i: <><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16" /><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8" /><path d="M21 3v5h-5M3 21v-5h5" /></> },
+                { t: 'Historial y seguimiento', d: 'Revisa todos tus F29 y su estado en un solo lugar.', i: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></> },
+              ].map(f => (
+                <div key={f.t} style={{ display: 'flex', gap: '14px', background: 'rgba(255,255,255,0.035)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '1.1rem 1.1rem' }}>
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1EA7FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '2px' }}>{f.i}</svg>
+                  <div><div style={{ color: 'white', fontWeight: '800', fontSize: '15.5px', marginBottom: '4px' }}>{f.t}</div><div style={{ color: 'rgba(255,255,255,0.6)', fontSize: '13.5px', lineHeight: '1.5' }}>{f.d}</div></div>
+                </div>
+              ))}
+            </div>
+            <button onClick={() => setPaso('registro')} style={{ height: '58px', padding: '0 34px', background: 'linear-gradient(135deg,#1D63ED,#0EA5E9)', color: 'white', border: 'none', borderRadius: '14px', fontSize: '18px', fontWeight: '800', cursor: 'pointer', boxShadow: '0 8px 30px rgba(29,99,237,0.45)', display: 'inline-flex', alignItems: 'center', gap: '14px' }}>Probar 15 días gratis <span style={{ fontSize: '22px' }}>→</span></button>
+          </div>
+
+          {/* Maqueta */}
+          <div style={{ position: 'relative', minHeight: isMobile ? 0 : '470px' }}>
+            <div style={{ position: isMobile ? 'relative' : 'absolute', left: 0, top: isMobile ? 0 : '30px', width: isMobile ? '100%' : '60%', background: 'linear-gradient(160deg,#0D1B33,#0A1428)', border: '2px solid rgba(60,150,255,0.55)', borderRadius: '22px', boxShadow: '0 0 40px rgba(30,140,255,0.25), 0 30px 60px rgba(0,0,0,0.5)', transform: isMobile ? 'none' : 'perspective(1400px) rotateY(9deg) rotateX(3deg)', overflow: 'hidden' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '16px 20px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                <span style={{ color: 'white', fontWeight: '900', fontSize: '20px' }}>Labori<span style={{ color: '#38BDF8' }}>X</span></span>
+                <span style={{ color: 'rgba(255,255,255,0.5)' }}>›</span><span style={{ color: 'white', fontSize: '14px', fontWeight: '600' }}>Declaración F29</span>
+              </div>
+              <div style={{ display: 'flex' }}>
+                <div style={{ width: isMobile ? '96px' : '128px', padding: '12px 8px', borderRight: '1px solid rgba(255,255,255,0.07)' }}>
+                  {['Contabilidad', 'SII', 'F29', 'Registros', 'Historial'].map(m => (
+                    <div key={m} style={{ padding: '9px 10px', borderRadius: '8px', fontSize: '12px', color: 'white', marginBottom: '3px', background: m === 'F29' ? '#1D63ED' : 'transparent', fontWeight: m === 'F29' ? '700' : '500' }}>{m}</div>
+                  ))}
+                </div>
+                <div style={{ flex: 1, padding: '14px' }}>
+                  <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '16px 14px 20px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '22px' }}>
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13h8M8 17h6" /></svg>
+                      <span style={{ color: 'white', fontWeight: '800', fontSize: '16px' }}>Formulario F29</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', position: 'relative', marginBottom: '22px' }}>
+                      <div style={{ position: 'absolute', top: '12px', left: '14%', right: '14%', height: '2px', background: 'linear-gradient(90deg,#10B981,#10B981 50%,#1EA7FF)' }} />
+                      {[['1. Preparar', 'ok'], ['2. Revisar', 'ok'], ['3. Enviar al SII', '3']].map(([l, s]) => (
+                        <div key={l} style={{ position: 'relative', textAlign: 'center', flex: 1 }}>
+                          <div style={{ width: '26px', height: '26px', borderRadius: '50%', margin: '0 auto 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: '800', color: 'white', background: s === 'ok' ? '#10B981' : '#1D63ED', border: s === 'ok' ? 'none' : '2px solid #7CC4FF' }}>{s === 'ok' ? '✓' : '3'}</div>
+                          <div style={{ fontSize: '10.5px', color: 'white', padding: s === 'ok' ? 0 : '3px 6px', borderRadius: '6px', background: s === 'ok' ? 'none' : 'rgba(30,140,255,0.25)', display: 'inline-block' }}>{l}</div>
+                        </div>
+                      ))}
+                    </div>
+                    <div style={{ position: 'relative', background: 'linear-gradient(135deg,#1D63ED,#0EA5E9)', borderRadius: '10px', padding: '12px', textAlign: 'center', color: 'white', fontWeight: '800', fontSize: isMobile ? '11.5px' : '13px', whiteSpace: 'nowrap', boxShadow: '0 6px 20px rgba(14,165,233,0.4)' }}>➤ Enviar y guardar en el SII<span style={{ position: 'absolute', right: '14px', bottom: '-12px', fontSize: '24px' }}>👆</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Flecha */}
+            {!isMobile && <svg width="110" height="70" viewBox="0 0 110 70" style={{ position: 'absolute', left: '53%', top: '120px', filter: 'drop-shadow(0 0 8px rgba(56,189,248,0.8))' }}><path d="M5 60 C 35 10, 70 10, 92 30" fill="none" stroke="#38BDF8" strokeWidth="6" strokeLinecap="round" /><path d="M80 18 L100 34 L76 40 Z" fill="#38BDF8" /></svg>}
+
+            {/* Tarjeta resultado */}
+            <div style={{ position: isMobile ? 'relative' : 'absolute', right: 0, top: isMobile ? 'auto' : '0', width: isMobile ? '86%' : '35%', margin: isMobile ? '1.5rem auto 0' : 0, background: 'white', borderRadius: '20px', padding: '22px 18px 18px', border: '3px solid #38BDF8', boxShadow: '0 0 40px rgba(56,189,248,0.45), 0 20px 50px rgba(0,0,0,0.4)', textAlign: 'center' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
+                <span style={{ background: '#0B3A8C', color: 'white', fontWeight: '900', fontSize: '18px', borderRadius: '8px', padding: '4px 10px' }}>SII</span>
+                <span style={{ color: '#0B3A8C', fontSize: '11px', fontWeight: '700', textAlign: 'left', lineHeight: '1.2' }}>Tu cuenta<br />en el SII</span>
+              </div>
+              <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#22C55E', margin: '0 auto 12px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '30px', fontWeight: '900' }}>✓</div>
+              <div style={{ color: '#0F172A', fontWeight: '900', fontSize: '17px', marginBottom: '12px' }}>F29 guardado en el SII</div>
+              <div style={{ background: '#EEF2F7', borderRadius: '10px', padding: '10px 12px', textAlign: 'left', fontSize: '13px', color: '#0F172A', lineHeight: '1.8', marginBottom: '12px' }}>
+                <div>Período: <b>11 / 2026</b></div><div>Fecha: <b>30-11-2026</b></div><div>Estado: <b>Guardado</b></div>
+              </div>
+              <div style={{ background: '#DCFCE7', color: '#166534', borderRadius: '8px', padding: '8px', fontSize: '13px', fontWeight: '800' }}>✓ Declaración registrada</div>
+            </div>
+
+            {/* Etiqueta inferior */}
+            <div style={{ position: isMobile ? 'relative' : 'absolute', left: isMobile ? 0 : '8%', bottom: isMobile ? 'auto' : '18px', marginTop: isMobile ? '1rem' : 0, display: 'flex', alignItems: 'center', gap: '14px', background: 'rgba(8,22,45,0.95)', border: '2px solid #38BDF8', borderRadius: '16px', padding: '14px 20px', boxShadow: '0 0 30px rgba(56,189,248,0.35)' }}>
+              <span style={{ fontSize: '28px' }}>☁️</span>
+              <span style={{ color: 'white', fontWeight: '800', fontSize: '15px', lineHeight: '1.3' }}>Guardado directo en<br />tu cuenta del SII</span>
+              <span style={{ fontSize: '26px' }}>🛡️</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* EMISIÓN MASIVA */}
       <section style={{ padding: isMobile ? '3rem 1.25rem' : '4rem 2rem', background: 'linear-gradient(135deg,#0A1830,#0E2246)', borderTop: '1px solid rgba(14,165,233,0.15)' }}>
         <div style={{ maxWidth: '1150px', margin: '0 auto', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1.2fr', gap: isMobile ? '1.75rem' : '3rem', alignItems: 'center' }}>
