@@ -703,9 +703,17 @@ export default function Home() {
             </div>
           </div>
 
-          <p style={{ textAlign: 'center', color: 'rgba(255,255,255,0.45)', fontSize: '12.5px', marginTop: '1.5rem', lineHeight: '1.6' }}>
-            Todos los planes incluyen 15 días de prueba gratis. Máximo 3 editores + 15 visores. Valores en UF + IVA, cobrados mensualmente en pesos.
-          </p>
+          <div style={{ marginTop: '1.75rem', textAlign: 'center' }}>
+            <div style={{ color: 'white', fontWeight: '800', fontSize: '16px', marginBottom: '0.9rem' }}>Todos los planes incluyen:</div>
+            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3,1fr)', gap: '0.8rem', maxWidth: '980px', margin: '0 auto' }}>
+              {[['🎁', '15 días de prueba gratis', 'Sin tarjeta de crédito'], ['👥', 'Hasta 3 usuarios editores', 'Trabaja en equipo en la misma cuenta'], ['💳', 'Valores en UF + IVA', 'Cobrados mensualmente en pesos']].map(([i, t, d]) => (
+                <div key={t} style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.3)', borderRadius: '14px', padding: '14px 16px', textAlign: 'left' }}>
+                  <span style={{ fontSize: '26px' }}>{i}</span>
+                  <div><div style={{ color: 'white', fontWeight: '800', fontSize: '15px' }}>{t}</div><div style={{ color: 'rgba(255,255,255,0.6)', fontSize: '13px' }}>{d}</div></div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
