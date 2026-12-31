@@ -300,7 +300,15 @@ export default function Home() {
         <div style={{ position: 'absolute', top: '-20%', left: '-10%', width: '560px', height: '560px', borderRadius: '50%', background: 'radial-gradient(circle,rgba(37,211,102,0.14) 0%,transparent 70%)', pointerEvents: 'none' }} />
         <div style={{ maxWidth: '1150px', margin: '0 auto', position: 'relative' }}>
           <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 2.75rem' }}>
-            <div style={eyebrow('rgba(37,211,102,0.14)', '#4ADE80')}>NUEVO · ASISTENTE VIRTUAL LABORI</div>
+            <style>{'@keyframes avBrillo{0%{box-shadow:0 0 0 0 rgba(37,211,102,0.6),0 0 24px rgba(37,211,102,0.35)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0),0 0 24px rgba(37,211,102,0.35)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0),0 0 24px rgba(37,211,102,0.35)}} @keyframes avPunto{0%,100%{opacity:1}50%{opacity:0.35}}'}</style>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: isMobile ? '8px' : '12px', padding: isMobile ? '7px 14px 7px 7px' : '8px 22px 8px 8px', borderRadius: '40px', background: 'linear-gradient(135deg,rgba(37,211,102,0.22),rgba(16,185,129,0.12))', border: '1.5px solid rgba(74,222,128,0.7)', animation: 'avBrillo 2.4s infinite', marginBottom: '1.5rem' }}>
+              <span style={{ background: 'linear-gradient(135deg,#FACC15,#F59E0B)', color: '#3B2300', fontWeight: '900', fontSize: isMobile ? '11px' : '13px', letterSpacing: '0.08em', padding: isMobile ? '5px 10px' : '6px 14px', borderRadius: '30px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>✨ NUEVO</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: 'white', fontWeight: '800', fontSize: isMobile ? '13px' : '16px', letterSpacing: '0.02em' }}>
+                <svg width={isMobile ? 18 : 22} height={isMobile ? 18 : 22} viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+                Asistente Virtual Labori
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#4ADE80', animation: 'avPunto 1.4s infinite' }} />
+              </span>
+            </div>
             <h2 style={{ ...h2('white'), fontSize: 'clamp(28px,4.4vw,50px)' }}>Pídelo por WhatsApp.<br /><span style={{ color: '#4ADE80' }}>Labori lo hace por ti.</span></h2>
             <p style={{ fontSize: 'clamp(15px,1.8vw,18px)', color: 'rgba(255,255,255,0.68)', lineHeight: '1.7', margin: 0 }}>
               Le escribes a tu asistente como le escribirías a un colaborador. Él entra a Labori con tu cuenta, hace la tarea y te responde con el resultado: liquidaciones, contratos, el estado de tus F29, la contabilidad de un cliente. Sin abrir el computador.
